@@ -118,7 +118,7 @@ function createStudyExam({
       app.innerHTML = crumbs(trail.slice(0, 2)) + `<h1>כיתה ח׳</h1><p class="intro">בחרי מקצוע</p><div class="grid">${card('אנגלית', subject, 'הבנת הנקרא, אוצר מילים ודקדוק')}${card('ערבית', grade + '/arabic', 'זיהוי אותיות, כתיבה וניקוד')}</div>`;
     } else if (path === subject) {
       const heading = literature ? topic : 'הכנה למבחן ' + label + ' נובמבר 26';
-      app.innerHTML = crumbs(trail.slice(0, 3)) + `<h1>${label}</h1><div class="grid">${card(heading, menu, 'מבחני הכנה ברמת ' + gradeLabel, exams.length + ' מבחני הכנה')}</div>`;
+      app.innerHTML = crumbs(trail.slice(0, 3)) + `<h1>${label}</h1><div class="grid">${card(heading, menu, 'מבחני הכנה ברמת ' + gradeLabel, exams.length + ' מבחני הכנה')}${!arabic && !literature && studentId === 'ron' && language === 'english' ? card('ילדי הפרחים – דצמבר 2026', './data/english/flower-children-december-2026/index.html', 'ראיון באנגלית · שאלות ותשובות בעברית ובאנגלית', 'תרגול בעל פה') : ''}</div>`;
     } else {
       app.innerHTML = crumbs(trail) + `<div class="eyebrow">${label} · ${gradeLabel}</div>
         <h1>${literature ? topic : 'הכנה למבחן ' + label + ' נובמבר 26'}</h1>
